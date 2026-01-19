@@ -1,0 +1,227 @@
+.catalogEmbla {
+  width: 100%;
+}
+
+/* Slide = tela (app feel) */
+.catalogCard {
+  background: transparent;
+  border-radius: 0;
+  box-shadow: none;
+
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Image block */
+.catalogCard__imageWrap {
+  padding: 16px 16px 6px;
+}
+
+.catalogCard__img {
+  width: 100%;
+  height: 410px; /* maior */
+  border-radius: 24px;
+  display: block;
+  object-fit: cover;
+}
+
+/* Content */
+.catalogCard__content {
+  padding: 10px 16px 18px;
+  color: #111;
+
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  flex: 1; /* ocupa o resto da tela abaixo da imagem */
+}
+
+/* Top row: arrows + dots */
+.catalogCard__topRow {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 6px 0 6px;
+}
+
+.catalogNavBtn {
+  width: 26px;
+  height: 26px;
+  border-radius: 999px;
+  border: 1px solid rgba(0, 0, 0, 0.25);
+  background: transparent;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  line-height: 1;
+  font-size: 18px;
+  color: rgba(0, 0, 0, 0.8);
+}
+
+.catalogDots {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.catalogDot {
+  width: 7px;
+  height: 7px;
+  border-radius: 999px;
+  background: rgba(0, 0, 0, 0.25);
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+}
+
+.catalogDot--active {
+  background: rgba(0, 0, 0, 0.85);
+}
+
+/* Titles */
+.catalogCard__title {
+  margin: 2px 0 0;
+  font-family: "Gloock", serif;
+  font-size: 25px; /* um pouco maior */
+  line-height: 1.02;
+}
+
+.catalogCard__subtitle {
+  margin: 0;
+  font-family: "Gloock", serif;
+  font-size: 18px;
+  opacity: 0.9;
+}
+
+/* Bullets (área fixa, com scroll interno se passar) */
+.catalogCard__bullets {
+  margin: 6px 0 0;
+  padding-left: 18px;
+
+  font-family:
+    "Poppins",
+    system-ui,
+    -apple-system,
+    Segoe UI,
+    Roboto,
+    sans-serif;
+  font-size: 13px;
+  line-height: 1.6;
+  letter-spacing: 0.02em;
+  color: rgba(0, 0, 0, 0.75);
+
+  /* 🔥 estabiliza o layout */
+  height: 132px; /* ajuste fino: 120–160px */
+  overflow: auto;
+  padding-right: 8px; /* espaço pro scroll não “morder” o texto */
+}
+
+/* Bottom row: price + CTA (fixo no final) */
+.catalogCard__bottom {
+  margin-top: auto; /* empurra para o final */
+  padding-top: 14px;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+
+  position: sticky;
+  bottom: 0;
+
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+.catalogCard__price {
+  font-family: "Gloock", serif;
+  font-size: 18px;
+  color: rgba(0, 0, 0, 0.85);
+}
+
+.catalogCard__cta {
+  height: 48px; /* maior */
+  min-width: 160px;
+  padding: 0 20px;
+  border: 0;
+  border-radius: 12px;
+
+  font-family: "Gloock", serif;
+  font-size: 22px;
+  cursor: pointer;
+
+  background: #f4b4b4;
+  color: #2b1a1c;
+
+  transition:
+    transform 0.18s ease,
+    filter 0.18s ease;
+}
+
+.catalogCard__cta:hover {
+  transform: translateY(-1px);
+  filter: brightness(0.98);
+}
+
+/* ============================= */
+/* Premium Desktop (>= 1024px)   */
+/* ============================= */
+@media (min-width: 1024px) {
+  .catalogCard {
+    min-height: calc(100vh - 40px);
+    padding: 10px 0;
+  }
+
+  .catalogCard__imageWrap {
+    padding: 22px 22px 10px;
+  }
+
+  .catalogCard__img {
+    height: 520px; /* imagem maior no desktop */
+    border-radius: 28px;
+  }
+
+  .catalogCard__content {
+    padding: 14px 22px 22px;
+    gap: 14px;
+  }
+
+  .catalogCard__title {
+    font-size: 34px;
+    line-height: 1.02;
+  }
+
+  .catalogCard__subtitle {
+    font-size: 20px;
+  }
+
+  .catalogCard__bullets {
+    font-size: 14px;
+    line-height: 1.7;
+    height: 150px; /* mais espaço no desktop */
+  }
+
+  /* bottom fixo mais elegante no desktop */
+  .catalogCard__bottom {
+    padding-top: 16px;
+    padding-bottom: 6px;
+
+    background: rgba(255, 255, 255, 0.9);
+    border-top: 1px solid rgba(0, 0, 0, 0.06);
+    border-radius: 0 0 18px 18px;
+  }
+
+  .catalogCard__price {
+    font-size: 20px;
+  }
+
+  .catalogCard__cta {
+    height: 52px;
+    min-width: 190px;
+    font-size: 24px;
+    border-radius: 14px;
+  }
+}

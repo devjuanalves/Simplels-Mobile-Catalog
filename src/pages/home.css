@@ -1,0 +1,270 @@
+.home {
+  min-height: 100vh;
+  position: relative;
+  overflow: hidden;
+  background: #0b0b0c;
+  color: #ffffff;
+}
+
+/* Background image + dark overlay */
+.home__bg {
+  position: absolute;
+  inset: 0;
+
+  background: linear-gradient(
+    180deg,
+    rgba(0, 0, 0, 0.25) 0%,
+    rgba(0, 0, 0, 0.55) 55%,
+    rgba(0, 0, 0, 0.92) 100%
+  );
+
+  background-size: cover;
+  background-position: center;
+  filter: saturate(0.9);
+  transform: scale(1.02);
+}
+
+/* Wrapper aligned to bottom */
+.home__wrap {
+  position: relative;
+  min-height: 100vh;
+  padding: 28px 22px 34px;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: 14px;
+
+  max-width: 520px;
+}
+
+/* Name (big serif title) */
+.home__name {
+  margin: 0;
+  font-family: "Gloock", serif;
+  font-size: 52px;
+  line-height: 0.95;
+  letter-spacing: 0.01em;
+  font-weight: 100;
+}
+
+/* Headline */
+.home__headline {
+  margin: 10 0 10 0;
+  font-family: "Gloock", serif;
+  font-size: 25px;
+  line-height: 1.05;
+  opacity: 0.98;
+  font-weight: 100;
+}
+
+/* Description text */
+.home__bio {
+  margin: 6px 0 18px;
+  color: #fff;
+
+  font-family:
+    "Poppins",
+    system-ui,
+    -apple-system,
+    Segoe UI,
+    Roboto,
+    sans-serif;
+  font-size: 15px;
+  line-height: 1.7;
+
+  letter-spacing: 0.08em; /* reduzido para ficar elegante */
+  font-weight: 300;
+
+  text-align: justify;
+  text-justify: inter-word;
+
+  opacity: 0.82;
+  max-width: 420px;
+}
+
+.home__cta {
+  margin-top: 6px;
+  height: 48px;
+  width: 100%;
+  max-width: 360px;
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  border-radius: 14px;
+  text-decoration: none;
+
+  font-family: "Gloock", serif;
+  font-size: 18px;
+  color: #ffffff;
+
+  background: rgba(47, 28, 31, 0.75);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+
+  transition:
+    transform 0.18s ease,
+    box-shadow 0.18s ease,
+    background 0.18s ease;
+}
+
+.home__cta:hover {
+  transform: translateY(-2px);
+  background: rgba(47, 28, 31, 0.85);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+}
+
+/* ============================= */
+/* Premium Desktop (>= 1024px)   */
+/* ============================= */
+@media (min-width: 1024px) {
+  .home {
+    background: #0b0b0c;
+    display: grid;
+    place-items: center;
+    padding: 40px;
+  }
+
+  /* Em desktop, o BG vira "lado direito" */
+  .home__bg {
+    position: absolute;
+    inset: 0;
+    filter: saturate(0.95) contrast(1.05);
+    transform: none;
+  }
+
+  /* Cria um painel central com vibe app/editorial */
+  .home__wrap {
+    max-width: 1100px;
+    width: 100%;
+    min-height: auto;
+
+    padding: 0;
+    gap: 0;
+
+    display: grid;
+    grid-template-columns: 1.05fr 0.95fr;
+    align-items: stretch;
+
+    border-radius: 28px;
+    overflow: hidden;
+
+    /* painel + profundidade */
+    background: rgba(15, 15, 16, 0.55);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    box-shadow: 0 26px 80px rgba(0, 0, 0, 0.55);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+  }
+
+  /* Coluna esquerda (texto) */
+  .home__wrap > * {
+    /* garante que os filhos respeitem a grid */
+  }
+
+  .home__wrap {
+    justify-content: initial;
+  }
+
+  /* Vamos “embrulhar” visualmente o conteúdo: como você não tem div extra,
+     aplicamos padding diretamente nos textos. */
+  .home__name,
+  .home__headline,
+  .home__bio,
+  .home__cta {
+    margin-left: 0;
+    margin-right: 0;
+  }
+
+  /* Cria padding da coluna esquerda sem alterar HTML:
+     usamos :where() para aplicar nos elementos de conteúdo */
+  .home__wrap :where(.home__name, .home__headline, .home__bio, .home__cta) {
+    padding-left: 56px;
+    padding-right: 56px;
+  }
+
+  .home__name {
+    padding-top: 56px;
+    font-size: 72px;
+    line-height: 0.92;
+    letter-spacing: 0.005em;
+  }
+
+  .home__headline {
+    margin: 8px 0 0;
+    font-size: 32px;
+    line-height: 1.1;
+    opacity: 0.95;
+  }
+
+  .home__bio {
+    margin: 14px 0 0;
+    font-size: 16px;
+    line-height: 1.75;
+    letter-spacing: 0.06em;
+    max-width: 560px;
+    opacity: 0.78;
+  }
+
+  .home__cta {
+    margin-top: 22px;
+    margin-bottom: 56px;
+    height: 54px;
+    max-width: 420px;
+    font-size: 19px;
+
+    background: rgba(47, 28, 31, 0.65);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+  }
+
+  .home__cta:hover {
+    transform: translateY(-2px);
+    background: rgba(47, 28, 31, 0.82);
+    box-shadow: 0 14px 36px rgba(0, 0, 0, 0.45);
+  }
+
+  /* Coluna direita: criamos um “painel de imagem” usando o background existente
+     com um overlay suave */
+  .home__wrap::after {
+    content: "";
+    position: relative;
+    grid-column: 2 / 3;
+    grid-row: 1 / -1;
+
+    background:
+      linear-gradient(
+        180deg,
+        rgba(0, 0, 0, 0.15) 0%,
+        rgba(0, 0, 0, 0.35) 55%,
+        rgba(0, 0, 0, 0.65) 100%
+      ),
+      /* reaproveita o mesmo background da home__bg */ inherit;
+
+    /* "inherit" pega do elemento pai — mas como o pai não tem background-image,
+       usamos uma técnica alternativa: espelhar a imagem via home__bg */
+    border-left: 1px solid rgba(255, 255, 255, 0.08);
+  }
+
+  /* Técnica mais confiável: a imagem da direita vem do .home__bg */
+  .home__bg {
+    /* vira painel direito */
+    width: 100%;
+    height: 100%;
+    z-index: 0;
+
+    /* recorta para o lado direito */
+    clip-path: inset(0 0 0 55% round 28px);
+    filter: saturate(1) contrast(1.05);
+  }
+
+  /* Conteúdo sempre por cima */
+  .home__wrap {
+    position: relative;
+    z-index: 1;
+  }
+
+  /* Ajuste: como clip-path arredonda, esse “fundo” fica bonito */
+}

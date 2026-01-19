@@ -1,0 +1,138 @@
+.embla {
+  width: 100%;
+  margin: 0;
+  /*--slide-spacing: 16px; */
+  --slide-size: 100%;
+}
+
+.embla__viewport {
+  overflow: hidden;
+}
+
+.embla__container {
+  display: flex;
+  touch-action: pan-y pinch-zoom;
+
+  /* espaço lateral tipo app */
+  padding-left: var(--slide-spacing);
+  padding-right: var(--slide-spacing);
+
+  /* espaço em cima e embaixo */
+  padding-top: 10px;
+
+  /* safe-area (iPhone) + respiro */
+  padding-bottom: calc(22px + env(safe-area-inset-bottom));
+}
+
+.embla__slide {
+  transform: translate3d(0, 0, 0);
+  flex: 0 0 var(--slide-size);
+  min-width: 0;
+}
+
+/* Parallax base (a borda arredondada está aqui) */
+.embla__parallax {
+  border-radius: 24px;
+  overflow: hidden;
+}
+
+/* Camada que a gente move no tween */
+.embla__parallax__layer {
+  position: relative;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  will-change: transform;
+}
+
+/* imagem mais larga pra dar efeito de parallax */
+.embla__parallax__img {
+  max-width: none;
+  flex: 0 0 calc(115% + (var(--slide-spacing) * 2));
+  object-fit: cover;
+}
+
+/* Se quiser “peek” do próximo slide (opcional):
+   Troque --slide-size para 92% e descomente abaixo.
+
+.embla {
+  --slide-size: 92%;
+}
+
+.embla__container {
+  padding-right: calc(var(--slide-spacing) * 2);
+}
+*/
+
+.embla {
+  width: 100%;
+  margin: 0;
+
+  /* fallback seguro */
+  --slide-spacing: 16px;
+  --slide-size: 100%;
+}
+
+.embla__viewport {
+  overflow: hidden;
+}
+
+.embla__container {
+  display: flex;
+  touch-action: pan-y pinch-zoom;
+
+  padding-left: var(--slide-spacing);
+  padding-right: var(--slide-spacing);
+  padding-top: 10px;
+  padding-bottom: calc(22px + env(safe-area-inset-bottom));
+}
+
+.embla__slide {
+  transform: translate3d(0, 0, 0);
+  flex: 0 0 var(--slide-size);
+  min-width: 0;
+}
+
+/* Parallax base */
+.embla__parallax {
+  border-radius: 24px;
+  overflow: hidden;
+}
+
+.embla__parallax__layer {
+  position: relative;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  will-change: transform;
+}
+
+.embla__parallax__img {
+  max-width: none;
+  flex: 0 0 calc(115% + (var(--slide-spacing) * 2));
+  object-fit: cover;
+}
+
+/* ============================= */
+/* Premium Desktop (>= 1024px)   */
+/* ============================= */
+@media (min-width: 1024px) {
+  .embla {
+    --slide-spacing: 28px;
+    --slide-size: 860px; /* largura “premium” do slide */
+  }
+
+  .embla__container {
+    padding-top: 24px;
+    padding-bottom: 36px;
+    justify-content: center; /* centraliza o carrossel */
+  }
+
+  .embla__slide {
+    flex: 0 0 var(--slide-size);
+  }
+
+  .embla__parallax {
+    border-radius: 28px;
+  }
+}
